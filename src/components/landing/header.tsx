@@ -114,7 +114,7 @@ export function Header() {
                   <DropdownMenuItem asChild>
                     <Link href="/my-submissions">
                       <MessageSquareText className="mr-2 h-4 w-4" />
-                      <span>My Submissions</span>
+                      <span>আমার জমাসমূহ</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
