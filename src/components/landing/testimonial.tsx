@@ -9,6 +9,8 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Autoplay from "embla-carousel-autoplay"
+
 
 const testimonials = [
   {
@@ -50,6 +52,13 @@ export function Testimonial() {
             align: "start",
             loop: true,
           }}
+           plugins={[
+            Autoplay({
+              delay: 5000,
+              stopOnInteraction: true,
+              stopOnHover: true
+            }),
+          ]}
           className="w-full max-w-4xl mx-auto mt-12"
         >
           <CarouselContent>
