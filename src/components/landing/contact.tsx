@@ -51,25 +51,35 @@ export function Contact() {
     }
   }, [user, form]);
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     if (!firestore || !user) return;
     
     const submissionsRef = collection(firestore, 'contact_form_submissions');
-    addDocumentNonBlocking(submissionsRef, {
-      ...values,
-      userId: user.uid,
-      submittedAt: serverTimestamp(),
-    });
+    
+    try {
+        await addDocumentNonBlocking(submissionsRef, {
+          ...values,
+          userId: user.uid,
+          submittedAt: serverTimestamp(),
+        });
 
-    toast({
-      title: "বার্তা পাঠানো হয়েছে!",
-      description: "আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।",
-    })
-    form.reset({
-        name: user.displayName || '',
-        email: user.email || '',
-        message: ''
-    });
+        toast({
+          title: "বার্তা পাঠানো হয়েছে!",
+          description: "আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।",
+        })
+        
+        form.reset({
+            name: user.displayName || '',
+            email: user.email || '',
+            message: ''
+        });
+    } catch(e) {
+        toast({
+            variant: "destructive",
+            title: "একটি সমস্যা হয়েছে!",
+            description: "আপনার বার্তা পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+        })
+    }
   }
 
   return (
