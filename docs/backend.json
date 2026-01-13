@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "ContactFormSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactFormSubmission",
+      "type": "object",
+      "description": "Represents a contact form submission from a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the contact form submission."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the user submitting the form."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user submitting the form.",
+          "format": "email"
+        },
+        "message": {
+          "type": "string",
+          "description": "The message content submitted by the user."
+        },
+        "submittedAt": {
+          "type": "string",
+          "description": "The timestamp of when the form was submitted.",
+          "format": "date-time"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N ContactFormSubmission) The ID of the user who submitted the form.  Null if the user was not logged in."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "message",
+        "submittedAt"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the application, authenticated via NextAuth.js.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "image": {
+          "type": "string",
+          "description": "URL of the user's profile image."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when the user account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user data, using the user's UID as the document ID. (Relationship: User 1:N ContactFormSubmission)",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Authentication UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contact_form_submissions/{contactFormSubmissionId}",
+        "definition": {
+          "entityName": "ContactFormSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/ContactFormSubmission"
+          },
+          "description": "Stores contact form submissions. Includes 'userId' to link the submission to a user, for authorized submissions. If the user is not logged in, 'userId' is null.",
+          "params": [
+            {
+              "name": "contactFormSubmissionId",
+              "description": "Unique identifier for each contact form submission."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to store user data and contact form submissions related to the Messenger Bot App.  User data is stored in a top-level `/users` collection, using the user's UID as the document ID. This supports straightforward user authentication and management. Contact form submissions are stored within the `contact_form_submissions` collection and associated with a specific user if the user is logged in. This is facilitated using the 'userId' field within the `ContactFormSubmission` document.\n\n**Authorization Independence:**  For `contact_form_submissions`, access control is managed via path-based ownership. When a user is authenticated, form submissions are linked to the `/users/{userId}` document via the `userId` field. If a user isn't logged in the `userId` field is null and security rules are enforced differently.\n\n**QAPs Support:** The structure enables secure `list` operations for contact form submissions. Authenticated users can only list contact form submissions associated with their `userId` ensuring that unauthorized users cannot access others’ submissions.\n"
+  }
+}
