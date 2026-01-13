@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A person's avatar for a testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1639149888905-fb39731f2e6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhdmF0YXIlMjBwZXJzb258ZW58MHx8fHwxNzY4MjU3MDQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "avatar person"
+    },
+    {
+      "id": "2",
+      "description": "A customer's avatar for the smart reply demo.",
+      "imageUrl": "https://images.unsplash.com/photo-1623582854588-d60de57fa33f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhdmF0YXIlMjBwZXJzb258ZW58MHx8fHwxNzY4MjU3MDQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "avatar person"
+    },
+    {
+      "id": "3",
+      "description": "An AI bot's avatar for the smart reply demo.",
+      "imageUrl": "https://images.unsplash.com/photo-1706606999710-72658165a73d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhdmF0YXIlMjByb2JvdHxlbnwwfHx8fDE3NjgzNDEwOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "avatar robot"
+    },
+    {
+      "id": "4",
+      "description": "An abstract image representing data and analytics.",
+      "imageUrl": "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkYXRhJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc2ODMyOTA4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data analytics"
+    },
+    {
+      "id": "5",
+      "description": "An abstract image representing security and compliance.",
+      "imageUrl": "https://images.unsplash.com/photo-1727974290663-48ca35264028?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzZWN1cml0eSUyMGNvbXBsaWFuY2V8ZW58MHx8fHwxNzY4MzQxMDk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "security compliance"
+    }
+  ]
 }

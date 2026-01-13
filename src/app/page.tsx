@@ -1,6 +1,7 @@
 import { Header } from '@/components/landing/header';
 import { Hero } from '@/components/landing/hero';
 import { Features } from '@/components/landing/features';
+import { CapabilityMap } from '@/components/landing/capability-map';
 import { Testimonial } from '@/components/landing/testimonial';
 import { Pricing } from '@/components/landing/pricing';
 import { SmartReplyDemo } from '@/components/landing/smart-reply-demo';
@@ -15,6 +16,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Features />
+        <CapabilityMap />
         <Testimonial />
         <Pricing />
         <SmartReplyDemo />

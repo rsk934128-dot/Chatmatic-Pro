@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Loader2, Sparkles } from 'lucide-react';
 import { smartRepliesForCustomerQueries } from '@/ai/flows/smart-replies-for-customer-queries';
 import { Separator } from '../ui/separator';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const customerQuery = "Hi, my shipment is delayed. Can you check the status? My order number is #12345.";
 const conversationHistory = [
@@ -14,6 +15,10 @@ const conversationHistory = [
     { role: 'bot' as const, content: "I'm sorry to hear that. Could you please provide your order number?" },
     { role: 'user' as const, content: "Sure, it's #12345." }
 ];
+
+const customerAvatar = PlaceHolderImages.find(p => p.id === '2');
+const aiAvatar = PlaceHolderImages.find(p => p.id === '3');
+
 
 export function SmartReplyDemo() {
   const [isLoading, setIsLoading] = useState(false);
@@ -53,7 +58,7 @@ export function SmartReplyDemo() {
           <CardContent>
             <div className="flex items-start gap-4">
                <Avatar>
-                <AvatarImage src="https://picsum.photos/seed/2/40/40" data-ai-hint="avatar person" />
+                {customerAvatar && <AvatarImage src={customerAvatar.imageUrl} data-ai-hint={customerAvatar.imageHint} />}
                 <AvatarFallback>C</AvatarFallback>
               </Avatar>
               <div className="rounded-lg bg-muted p-3 text-sm">
@@ -84,7 +89,7 @@ export function SmartReplyDemo() {
                 <h3 className="font-semibold text-foreground">প্রস্তাবিত উত্তর:</h3>
                 <div className="flex items-start gap-4 w-full">
                     <Avatar>
-                        <AvatarImage src="https://picsum.photos/seed/3/40/40" data-ai-hint="avatar robot" />
+                        {aiAvatar && <AvatarImage src={aiAvatar.imageUrl} data-ai-hint={aiAvatar.imageHint} />}
                         <AvatarFallback>AI</AvatarFallback>
                     </Avatar>
                     <div className="rounded-lg bg-primary/10 p-3 text-sm w-full">
