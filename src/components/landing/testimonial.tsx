@@ -66,7 +66,9 @@ export function Testimonial() {
                               alt={testimonial.name}
                               width={80}
                               height={80}
-                              className="rounded-full mb-4" />
+                              className="rounded-full mb-4"
+                              loading="lazy"
+                           />
                        )}
                       <blockquote className="max-w-2xl text-xl md:text-2xl font-medium text-foreground">
                         "{testimonial.quote}"

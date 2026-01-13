@@ -26,7 +26,7 @@ export function Hero() {
     <section className="py-20 sm:py-28">
       <div className="container mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="text-center lg:text-left">
+            <div className="text-center lg:text-left animate-fade-in animate-slide-in-from-bottom [animation-delay:200ms]">
                 <Badge variant="outline" className="mb-4 bg-accent/10 text-accent-foreground border-accent/20 py-1 px-3 font-medium">
                 নতুন: এআই চ্যাটবট ইন্টিগ্রেশন
                 </Badge>
@@ -51,7 +51,7 @@ export function Hero() {
                     ))}
                 </div>
             </div>
-            <div>
+            <div className="animate-fade-in animate-slide-in-from-bottom [animation-delay:400ms]">
               {heroImage && (
                 <Image
                   src={heroImage.imageUrl}
@@ -60,12 +60,13 @@ export function Hero() {
                   height={400}
                   className="rounded-lg shadow-2xl mx-auto"
                   data-ai-hint={heroImage.imageHint}
+                  priority
                 />
               )}
             </div>
           </div>
         
-        <div className="mt-24 text-center">
+        <div className="mt-24 text-center animate-fade-in animate-slide-in-from-bottom [animation-delay:600ms]">
             <p className="text-sm text-foreground/60 mb-6 font-semibold">৪০,০০০ এরও বেশি ব্যবহারকারী এবং বিশ্বের শীর্ষস্থানীয় কোম্পানি দ্বারা বিশ্বস্ত</p>
             <div className="flex flex-wrap justify-center items-center gap-x-8 md:gap-x-12 gap-y-4 grayscale opacity-70">
                 {companies.map((company) => (
