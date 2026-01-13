@@ -1,8 +1,12 @@
+"use client";
+
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle, MessageCircle, Users } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useUser, useAuth } from '@/firebase';
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 
 const heroImage = PlaceHolderImages.find(p => p.id === '7');
 
@@ -22,6 +26,20 @@ const companies = [
 
 
 export function Hero() {
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+
+  const handleSignIn = async () => {
+    if (auth) {
+      const provider = new GoogleAuthProvider();
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (error) {
+        console.error("Error signing in with Google", error);
+      }
+    }
+  };
+
   return (
     <section className="py-20 sm:py-28">
       <div className="container mx-auto px-4 md:px-6">
@@ -31,13 +49,17 @@ export function Hero() {
                 নতুন: এআই চ্যাটবট ইন্টিগ্রেশন
                 </Badge>
                 <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-4 font-headline">
-                কম কাজ করুন এবং <span className="text-primary">বেশি উপার্জন করুন</span>
+                  {user ? `Welcome back, ${user.displayName?.split(' ')[0]}!` : <>কম কাজ করুন এবং <span className="text-primary">বেশি উপার্জন করুন</span></>}
                 </h1>
                 <p className="max-w-xl mx-auto lg:mx-0 text-lg text-foreground/80 mb-8">
                 আমাদের AI স্বয়ংক্রিয়ভাবে ব্যবহারকারীর মন্তব্য বা বার্তার ভিত্তিতে বুদ্ধিমত্তার সাথে প্রতিক্রিয়া জানাবে! ফেসবুক এবং ইনস্টাগ্রামে আপনার বিক্রয় এবং এনগেজমেন্ট বাড়ান।
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 mb-12">
-                <Button size="lg">এখনই তাত্ক্ষণিক প্রবেশাধিকার পান</Button>
+                {!isUserLoading && !user && (
+                    <Button size="lg" onClick={handleSignIn}>
+                        এখনই তাত্ক্ষণিক প্রবেশাধিকার পান
+                    </Button>
+                )}
                 <Button size="lg" variant="outline">
                     আরও জানুন
                 </Button>

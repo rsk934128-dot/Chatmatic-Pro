@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -7,8 +8,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin, Loader2 } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast"
+import { useUser, useFirestore } from '@/firebase';
+import { collection, serverTimestamp } from 'firebase/firestore';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { Card } from '../ui/card';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'নাম কমপক্ষে ২টি অক্ষরের হতে হবে।' }),
@@ -18,6 +23,8 @@ const formSchema = z.object({
 
 export function Contact() {
   const { toast } = useToast()
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -28,13 +35,41 @@ export function Contact() {
     },
   });
 
+  useEffect(() => {
+    if (user) {
+      form.reset({
+        name: user.displayName || '',
+        email: user.email || '',
+        message: '',
+      });
+    } else {
+       form.reset({
+        name: '',
+        email: '',
+        message: '',
+      });
+    }
+  }, [user, form]);
+
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    if (!firestore || !user) return;
+    
+    const submissionsRef = collection(firestore, 'contact_form_submissions');
+    addDocumentNonBlocking(submissionsRef, {
+      ...values,
+      userId: user.uid,
+      submittedAt: serverTimestamp(),
+    });
+
     toast({
       title: "বার্তা পাঠানো হয়েছে!",
       description: "আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।",
     })
-    form.reset();
+    form.reset({
+        name: user.displayName || '',
+        email: user.email || '',
+        message: ''
+    });
   }
 
   return (
@@ -69,50 +104,67 @@ export function Contact() {
                     </div>
                 </div>
             </div>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>আপনার নাম</FormLabel>
-                    <FormControl>
-                      <Input placeholder="আপনার পূর্ণ নাম লিখুন" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>ইমেইল ঠিকানা</FormLabel>
-                    <FormControl>
-                      <Input placeholder="example@mail.com" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>আপনার বার্তা</FormLabel>
-                    <FormControl>
-                      <Textarea placeholder="আপনার বার্তা এখানে লিখুন..." {...field} rows={5} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" className="w-full">বার্তা পাঠান</Button>
-            </form>
-          </Form>
+            { isUserLoading ? (
+                 <Card className='flex items-center justify-center h-96 bg-background/50'>
+                    <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                </Card>
+            ) : user ? (
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>আপনার নাম</FormLabel>
+                        <FormControl>
+                          <Input placeholder="আপনার পূর্ণ নাম লিখুন" {...field} readOnly={!!user.displayName} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>ইমেইল ঠিকানা</FormLabel>
+                        <FormControl>
+                          <Input placeholder="example@mail.com" {...field} readOnly={!!user.email} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>আপনার বার্তা</FormLabel>
+                        <FormControl>
+                          <Textarea placeholder="আপনার বার্তা এখানে লিখুন..." {...field} rows={5} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+                    {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    বার্তা পাঠান
+                  </Button>
+                </form>
+              </Form>
+            ) : (
+                <Card className='flex items-center justify-center h-96 bg-background/50'>
+                    <div className="text-center">
+                        <p className="text-lg font-medium text-foreground/80 mb-4">অনুগ্রহ করে ফর্মটি দেখতে সাইন ইন করুন।</p>
+                        {/* Assuming handleSignIn is available or passed as a prop */}
+                        {/* <Button>Sign In to Contact Us</Button> */}
+                    </div>
+                </Card>
+            )}
         </div>
       </div>
     </section>

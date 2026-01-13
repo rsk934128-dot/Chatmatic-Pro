@@ -3,11 +3,11 @@
  *
  * Data Structure:
  * - /users/{userId}: Contains private user profile information. The document ID is the user's Firebase Auth UID.
- * - /contact_form_submissions/{submissionId}: A top-level collection that acts as an inbox for all contact messages. Each document may optionally be linked to a user via a `userId` field.
+ * - /contact_form_submissions/{submissionId}: A top-level collection that acts as an inbox for all contact messages. Each document must be linked to a user via a `userId` field.
  *
  * Key Security Decisions:
  * - User Isolation: Users can only read and write to their own document within the `/users/{userId}` path. Listing all users is explicitly disabled to prevent data leakage and user enumeration attacks.
- * - Secure Submissions Inbox: The `/contact_form_submissions` collection allows anyone (including unauthenticated visitors) to create a document. This supports the public-facing contact form. However, to prevent data leaks, reading documents is highly restricted. Users can only access submissions they have authored (where their UID matches the document's `userId` field).
+ * - Secure Submissions Inbox: The `/contact_form_submissions` collection allows any authenticated user to create a document. To prevent data leaks, reading documents is highly restricted. Users can only access submissions they have authored (where their UID matches the document's `userId` field).
  * - No Public Listing: Client-side listing of contact form submissions is disabled (`allow list: if false;`). This is a critical security measure to prevent any user from being able to view all submissions. Data from this collection should be processed by a trusted backend environment (e.g., Cloud Functions).
  *
  * Denormalization for Authorization:
@@ -32,12 +32,12 @@ service cloud.firestore {
 
     // Checks ownership for an existing document, preventing writes to non-existent paths.
     function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
+      return isOwner(userId) && exists(path);
     }
 
     // Checks if the user's UID matches an ownership field inside an existing document.
     function isExistingDocOwner(docOwnerId) {
-      return isSignedIn() && resource != null && request.auth.uid == docOwnerId;
+      return isSignedIn() && exists(path) && request.auth.uid == docOwnerId;
     }
 
     // On user creation, validates that the document's internal ID matches the path ID.
@@ -50,11 +50,11 @@ service cloud.firestore {
       return request.resource.data.id == resource.data.id;
     }
 
-    // Allows anyone to create a submission.
-    // If a `userId` is included, it must match the authenticated user to prevent spoofing.
+    // A user must be signed in to create a submission.
+    // The `userId` included must match the authenticated user to prevent spoofing.
     function canCreateSubmission() {
       let incomingData = request.resource.data;
-      return !('userId' in incomingData) || (isSignedIn() && incomingData.userId == request.auth.uid);
+      return isSignedIn() && incomingData.userId == request.auth.uid;
     }
 
     /**
@@ -66,28 +66,22 @@ service cloud.firestore {
      * @principle Restricts access to a user's own data tree and prevents user enumeration.
      */
     match /users/{userId} {
-      allow get: if isOwner(userId);
+      allow read, write: if isOwner(userId);
       allow list: if false;
-      allow create: if isOwner(userId) && canCreateUser(userId);
-      allow update: if isExistingOwner(userId) && canUpdateUser();
-      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Stores contact form submissions. Anyone can create a submission, but only the original authenticated author can manage it later.
+     * @description Stores contact form submissions. Only authenticated users can create a submission, and only the original author can manage it later.
      * @path /contact_form_submissions/{contactFormSubmissionId}
-     * @allow (create) An unauthenticated user submitting the contact form.
      * @allow (create) An authenticated user submitting the form, correctly setting the `userId` field to their own UID.
      * @deny (list) Any user, authenticated or not, attempting to list all submissions.
      * @deny (get) User 'xyz' attempting to read a submission created by user 'abc'.
-     * @principle Implements a secure "drop box" pattern: open for writes, but closed for reads to protect privacy.
+     * @principle Implements a secure "drop box" pattern: open for writes by authenticated users, but closed for reads to protect privacy.
      */
     match /contact_form_submissions/{contactFormSubmissionId} {
-      allow get: if isExistingDocOwner(resource.data.userId);
+      allow get, update, delete: if isExistingDocOwner(resource.data.userId);
       allow list: if false;
       allow create: if canCreateSubmission();
-      allow update: if isExistingDocOwner(resource.data.userId);
-      allow delete: if isExistingDocOwner(resource.data.userId);
     }
   }
 }
