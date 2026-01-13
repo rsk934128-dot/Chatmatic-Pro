@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
-import { Menu, LogOut } from 'lucide-react';
+import { Menu, LogOut, MessageSquareText } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ThemeToggle } from '../theme-toggle';
 import { useUser, useAuth } from '@/firebase';
@@ -111,6 +111,13 @@ export function Header() {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/my-submissions">
+                      <MessageSquareText className="mr-2 h-4 w-4" />
+                      <span>My Submissions</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleSignOut}>
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Sign Out</span>
@@ -118,7 +125,7 @@ export function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-                <Button size="sm" className='hidden sm:flex' onClick={handleSignIn}>এখনই শুরু করুন</Button>
+                <Button size="sm" className='hidden sm:flex active:scale-95' onClick={handleSignIn}>এখনই শুরু করুন</Button>
             )}
             <Sheet>
                 <SheetTrigger asChild>
