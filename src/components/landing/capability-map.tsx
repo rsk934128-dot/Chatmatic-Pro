@@ -1,17 +1,18 @@
-import { ShieldCheck, BarChartBig, BotMessageSquare } from 'lucide-react';
+import { ShieldCheck, BarChartBig, BotMessageSquare, BrainCircuit } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const analyticsImage = PlaceHolderImages.find(p => p.id === '4');
 const securityImage = PlaceHolderImages.find(p => p.id === '5');
+const aiImage = PlaceHolderImages.find(p => p.id === '6');
 
 const capabilities = [
     {
         icon: ShieldCheck,
         title: "প্রাতিষ্ঠানিক-গ্রেড কমপ্লায়েন্স",
         titleEn: "Institutional-Grade Compliance",
-        description: "সম্পূর্ণ নিরীক্ষা ট্রে সহ একটি সম্পূর্ণ ফেসবুক-অনুমোদিত অ্যাপ, যা নিয়ন্ত্রিত শিল্পে বিশ্বাস এবং স্বচ্ছতা নিশ্চিত করে।",
-        descriptionEn: "A fully Facebook-approved app with complete audit trails, ensuring trust and transparency in regulated industries.",
+        description: "সম্পূর্ণ নিরীক্ষা ট্রে সহ একটি সম্পূর্ণ ফেসবুক-অনুমোদিত অ্যাপ, যা নিয়ন্ত্রিত শিল্পে বিশ্বাস এবং স্বচ্ছতা নিশ্চিত করে। আমাদের প্ল্যাটফর্মটি অডিট-প্রস্তুত এবং প্ল্যাটফর্ম সম্মতি সংকেত দেয়।",
+        descriptionEn: "A fully Facebook-approved app with complete audit trails, ensuring trust and transparency in regulated industries. Our platform signals platform compliance and audit-readiness.",
         image: securityImage?.imageUrl,
         imageHint: securityImage?.imageHint,
     },
@@ -19,19 +20,19 @@ const capabilities = [
         icon: BarChartBig,
         title: "অ্যাডভান্সড অ্যানালিটিক্স এবং সেগমেন্টেশন",
         titleEn: "Advanced Analytics & Segmentation",
-        description: "সাবস্ক্রাইবার ডেটা সুরক্ষিত রেখে গোপনীয়তা বজায় রেখে গভীর দর্শক বিভাজন এবং পারফরম্যান্স ট্র্যাকিং।",
-        descriptionEn: "Deep audience segmentation and performance tracking while maintaining privacy by keeping subscriber data secure.",
+        description: "গোপনীয়তা বজায় রেখে এবং সাবস্ক্রাইবার ডেটা সুরক্ষিত রেখে গভীর দর্শক বিভাজন এবং পারফরম্যান্স ট্র্যাকিং। অভ্যন্তরীণ নিরীক্ষা এবং বাহ্যিক প্রতিবেদনের জন্য স্বচ্ছ কর্মক্ষমতা মেট্রিক্স প্রদান করে।",
+        descriptionEn: "Deep audience segmentation and performance tracking while maintaining privacy by keeping subscriber data secure. Provides transparent performance metrics for internal audits and external reporting.",
         image: analyticsImage?.imageUrl,
         imageHint: analyticsImage?.imageHint,
     },
      {
-        icon: BotMessageSquare,
+        icon: BrainCircuit,
         title: "ব্যাখ্যাযোগ্য এআই এবং স্বচ্ছতা",
         titleEn: "Explainable AI & Transparency",
-        description: "স্বচ্ছ অপ্ট-ইন ফ্লো এবং ব্যাখ্যাযোগ্য এআই প্রতিক্রিয়া যা প্রতিটি গ্রাহক ইন্টারঅ্যাকশনে ন্যায্য এবং সামঞ্জস্যপূর্ণ আচরণ নিশ্চিত করে।",
-        descriptionEn: "Transparent opt-in flows and explainable AI responses that ensure fair and consistent behavior in every customer interaction.",
-        image: analyticsImage?.imageUrl,
-        imageHint: "AI transparency",
+        description: "স্বচ্ছ অপ্ট-ইন ফ্লো এবং ব্যাখ্যাযোগ্য এআই প্রতিক্রিয়া যা প্রতিটি গ্রাহক ইন্টারঅ্যাকশনে ন্যায্য এবং সামঞ্জস্যপূর্ণ আচরণ নিশ্চিত করে, নৈতিক এআই স্থাপনার অনুশীলনের সাথে সঙ্গতিপূর্ণ।",
+        descriptionEn: "Transparent opt-in flows and explainable AI responses that ensure fair and consistent behavior in every customer interaction, aligning with ethical AI deployment practices.",
+        image: aiImage?.imageUrl,
+        imageHint: aiImage?.imageHint,
     },
 ];
 

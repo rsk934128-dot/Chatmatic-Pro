@@ -29,6 +29,12 @@
       "description": "An abstract image representing security and compliance.",
       "imageUrl": "https://images.unsplash.com/photo-1727974290663-48ca35264028?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzZWN1cml0eSUyMGNvbXBsaWFuY2V8ZW58MHx8fHwxNzY4MzQxMDk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "security compliance"
+    },
+    {
+      "id": "6",
+      "description": "An abstract image representing AI and transparency.",
+      "imageUrl": "https://images.unsplash.com/photo-1534723452862-4c874018d66d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxBSSUyMHRyYW5zcGFyZW5jeXxlbnwwfHx8fDE3MjgzNjU3NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "AI transparency"
     }
   ]
 }
