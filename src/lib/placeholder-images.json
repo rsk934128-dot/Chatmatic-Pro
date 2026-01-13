@@ -35,6 +35,24 @@
       "description": "An abstract image representing AI and transparency.",
       "imageUrl": "https://images.unsplash.com/photo-1534723452862-4c874018d66d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxBSSUyMHRyYW5zcGFyZW5jeXxlbnwwfHx8fDE3MjgzNjU3NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "AI transparency"
+    },
+    {
+      "id": "7",
+      "description": "A screenshot of a saas dashboard with charts and graphs.",
+      "imageUrl": "https://images.unsplash.com/photo-1729345100084-5f5d6a45f949?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYWFzJTIwZGFzaGJvYXJkfGVufDB8fHx8MTcyOTI1NTg5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "saas dashboard"
+    },
+    {
+      "id": "8",
+      "description": "An avatar of a male marketing manager.",
+      "imageUrl": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwYXZhdGFyfGVufDB8fHx8MTcyOTI1NTk1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male avatar"
+    },
+    {
+      "id": "9",
+      "description": "An avatar of a female founder.",
+      "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmZW1hbGUlMjBhdmF0YXJ8ZW58MHx8fHwxNzI5MjU1OTg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "female avatar"
     }
   ]
 }

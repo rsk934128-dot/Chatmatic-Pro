@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
+import { Menu } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const navLinks = [
   { href: '#features', label: 'বৈশিষ্ট্য' },
@@ -50,7 +52,38 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Button size="sm">এখনই শুরু করুন</Button>
+        <div className='flex items-center gap-4'>
+            <Button size="sm" className='hidden sm:flex'>এখনই শুরু করুন</Button>
+            <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="outline" size="icon" className="md:hidden">
+                        <Menu className="h-5 w-5" />
+                        <span className="sr-only">Open menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left">
+                    <div className="flex flex-col gap-6 p-6">
+                         <Link href="/" className="flex items-center gap-2" prefetch={false}>
+                            <Logo className="h-6 w-6 text-primary" />
+                            <span className="text-lg font-bold">Chatmatic Pro</span>
+                        </Link>
+                        <nav className="flex flex-col gap-4">
+                            {navLinks.map((link) => (
+                                <Link
+                                key={link.href}
+                                href={link.href}
+                                className="text-foreground/80 hover:text-foreground transition-colors"
+                                prefetch={false}
+                                >
+                                {link.label}
+                                </Link>
+                            ))}
+                        </nav>
+                        <Button size="sm">এখনই শুরু করুন</Button>
+                    </div>
+                </SheetContent>
+            </Sheet>
+        </div>
       </div>
     </header>
   );
