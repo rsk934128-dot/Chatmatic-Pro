@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
 import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { ThemeToggle } from '../theme-toggle';
 
 const navLinks = [
   { href: '#features', label: 'বৈশিষ্ট্য' },
@@ -53,6 +54,7 @@ export function Header() {
           ))}
         </nav>
         <div className='flex items-center gap-4'>
+            <ThemeToggle />
             <Button size="sm" className='hidden sm:flex'>এখনই শুরু করুন</Button>
             <Sheet>
                 <SheetTrigger asChild>
