@@ -1,4 +1,7 @@
-# Chatmatic Pro - Landing Page & User Portal
+<p align="center">
+  <img src="https://images.unsplash.com/photo-1729345100084-5f5d6a45f949?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYWFzJTIwZGFzaGJvYXJkfGVufDB8fHx8MTcyOTI1NTg5N3ww&ixlib=rb-4.1.0&q=80&w=1080" alt="Chatmatic Pro Dashboard" width="700">
+</p>
+<h1 align="center">Chatmatic Pro - Landing Page & User Portal</h1>
 
 This repository contains the source code for the Chatmatic Pro project, a modern, responsive, and bilingual (English & Bengali) web application. It currently serves as the primary landing page and initial user portal for the upcoming SaaS platform. The application is built using a modern tech stack including Next.js, Firebase, and Genkit for AI features.
 
@@ -24,6 +27,29 @@ The application is more than just a static landing page. It's a functional web a
 ---
 
 ## 🛠️ Tech Stack
+<p align="center">
+  <a href="https://nextjs.org/" target="_blank">
+    <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js">
+  </a>
+  <a href="https://react.dev/" target="_blank">
+    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
+  </a>
+  <a href="https://www.typescriptlang.org/" target="_blank">
+    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  </a>
+  <a href="https://firebase.google.com/" target="_blank">
+    <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase">
+  </a>
+  <a href="https://tailwindcss.com/" target="_blank">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
+  </a>
+   <a href="https://ui.shadcn.com/" target="_blank">
+    <img src="https://img.shields.io/badge/ShadCN%2fUI-000000?style=for-the-badge&logo=shadcn-ui&logoColor=white" alt="ShadCN/UI">
+  </a>
+   <a href="https://firebase.google.com/docs/genkit" target="_blank">
+    <img src="https://img.shields.io/badge/Genkit-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Genkit">
+  </a>
+</p>
 
 *   **Framework**: [Next.js](https://nextjs.org/) (App Router)
 *   **Language**: [TypeScript](https://www.typescriptlang.org/)
