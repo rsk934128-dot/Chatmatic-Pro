@@ -1,53 +1,85 @@
-# Chatmatic Pro
+# Chatmatic Pro - Landing Page & User Portal
 
-Chatmatic Pro is an AI-powered, bilingual (English & Bengali) Messenger Bot and SaaS platform designed for businesses to automate customer interactions, boost sales, and enhance engagement on Facebook and Instagram. It's a governance-first, modular, and no-code automation engine for regulated digital outreach.
-
----
-
-### Key Features
-
-#### 🤖 Bilingual Automation & Flow Control
-- **Full Bangla-English UI**: Seamless experience for a diverse user base.
-- **0-Code Visual Flow Builder**: Create complex chat sequences with pre-made templates without writing any code.
-- **Automated Responses**: Automatically respond to comments and DMs on Facebook and Instagram.
-- **Smart Replies**: AI-powered, human-sounding replies based on conversation context.
-
-#### 🛒 eCommerce & Sales
-- **Messenger eCommerce Store**: Build a store and sell products directly within Messenger.
-- **Bulk Messaging**: Send promotional messages and updates to thousands of subscribers at once.
-
-#### 📊 Analytics & Subscriber Management
-- **Analytics Dashboard**: Track subscribers, message performance, and campaign success.
-- **Subscriber Sync**: Integrations with ManyChat, ChatFuel, WooCommerce, and Zapier.
-
-#### 🔐 Compliance & Platform Alignment
-- **100% Facebook-approved**: Ensures reliability and adherence to platform policies.
-- **Cross-browser & Mobile-first**: Works on all major browsers with a responsive design for accessibility.
+This repository contains the source code for the Chatmatic Pro project, a modern, responsive, and bilingual (English & Bengali) web application. It currently serves as the primary landing page and initial user portal for the upcoming SaaS platform. The application is built using a modern tech stack including Next.js, Firebase, and Genkit for AI features.
 
 ---
 
-# চ্যাটম্যাটিক প্রো
+## ✅ Current Features
 
-চ্যাটম্যাটিক প্রো একটি AI-চালিত, দ্বিভাষিক (ইংরেজি ও বাংলা) মেসেঞ্জার বট এবং SaaS প্ল্যাটফর্ম, যা ব্যবসা প্রতিষ্ঠানগুলোকে ফেসবুক এবং ইনস্টাগ্রামে গ্রাহক পরিষেবা স্বয়ংক্রিয় করতে, বিক্রয় বাড়াতে এবং সম্পৃক্ততা বৃদ্ধি করতে সহায়তা করে। এটি একটি শাসন-প্রথম, মডুলার, এবং নো-কোড অটোমেশন ইঞ্জিন যা নিয়ন্ত্রিত ডিজিটাল প্রচারের জন্য ডিজাইন করা হয়েছে।
+The application is more than just a static landing page. It's a functional web app with the following features:
+
+1.  **Modern, Bilingual Landing Page**: A fully responsive and aesthetically pleasing landing page available in both Bengali and English, showcasing all key aspects of the product.
+2.  **Secure User Authentication**: Seamless and secure user sign-in/sign-out functionality using Google, powered by **Firebase Authentication**.
+3.  **Firestore-Powered Contact Form**: An authenticated-only contact form that securely saves user messages directly to a **Firestore** database.
+4.  **"My Submissions" User Portal**: A private, real-time page where authenticated users can view and track their own past submissions. The security is enforced by granular **Firestore Security Rules**.
+5.  **AI-Powered Demo**: A "Smart Reply" section that uses **Google's Generative AI via Genkit** to demonstrate how AI can generate human-sounding replies to customer queries.
+6.  **Advanced UI/UX**:
+    *   **Light/Dark Mode**: A theme toggle for user-preferred viewing experience.
+    *   **Smooth Animations**: Subtle animations and micro-interactions on buttons and components.
+    *   **Auto-playing Carousel**: An engaging testimonial section that auto-plays.
+7.  **Performance & SEO Optimized**:
+    *   **Image Optimization**: Uses `next/image` with `priority` and lazy loading for faster page loads and better Core Web Vitals.
+    *   **Social & SEO Metadata**: Includes Open Graph and Twitter card metadata for rich previews when shared on social media.
 
 ---
 
-### প্রধান বৈশিষ্ট্যসমূহ
+## 🛠️ Tech Stack
 
-#### 🤖 দ্বিভাষিক অটোমেশন এবং ফ্লো কন্ট্রোল
-- **সম্পূর্ণ বাংলা-ইংরেজি ইউজার ইন্টারফেস**: বিভিন্ন ব্যবহারকারীর জন্য একটি নির্বিঘ্ন অভিজ্ঞতা।
-- **০-কোড ভিজ্যুয়াল ফ্লো বিল্ডার**: কোনো কোড লেখা ছাড়াই প্রি-মেড টেমপ্লেট ব্যবহার করে জটিল চ্যাট সিকোয়েন্স তৈরি করুন।
-- **স্বয়ংক্রিয় উত্তর**: ফেসবুক এবং ইনস্টাগ্রামে মন্তব্য এবং ডিএম-এর স্বয়ংক্রিয়ভাবে উত্তর দিন।
-- **স্মার্ট রিপ্লাই**: কথোপকথনের প্রসঙ্গের উপর ভিত্তি করে AI-চালিত, মানুষের মত উত্তর।
+*   **Framework**: [Next.js](https://nextjs.org/) (App Router)
+*   **Language**: [TypeScript](https://www.typescriptlang.org/)
+*   **Backend & Database**: [Firebase](https://firebase.google.com/) (Authentication, Firestore)
+*   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+*   **UI Components**: [ShadCN/UI](https://ui.shadcn.com/)
+*   **Generative AI**: [Genkit (Google AI)](https://firebase.google.com/docs/genkit)
+*   **Form Management**: [React Hook Form](https://react-hook-form.com/) & [Zod](https://zod.dev/)
 
-#### 🛒 ইকমার্স ও বিক্রয়
-- **মেসেঞ্জার ইকমার্স স্টোর**: মেসেঞ্জারের মধ্যে একটি স্টোর তৈরি করুন এবং সরাসরি পণ্য বিক্রি করুন।
-- **বাল্ক মেসেজিং**: একবারে হাজার হাজার সাবস্ক্রাইবারকে প্রচারমূলক বার্তা এবং আপডেট পাঠান।
+---
 
-#### 📊 অ্যানালিটিক্স এবং সাবস্ক্রাইবার ম্যানেজমেন্ট
-- **অ্যানালিটিক্স ড্যাশবোর্ড**: সাবস্ক্রাইবার, মেসেজ পারফরম্যান্স এবং ক্যাম্পেইনের সাফল্য ট্র্যাক করুন।
-- **সাবস্ক্রাইবার সিঙ্ক**: ম্যানিচ্যাট, চ্যাটফুয়েল, উকমার্স এবং জ্যাপিয়ারের সাথে ইন্টিগ্রেশন।
+## 🚀 Getting Started
 
-#### 🔐 সম্মতি এবং প্ল্যাটফর্ম অ্যালাইনমেন্ট
-- **১০০% ফেসবুক-অনুমোদিত**: প্ল্যাটফর্ম নীতির প্রতি নির্ভরযোগ্যতা এবং আনুগত্য নিশ্চিত করে।
-- **ক্রস-ব্রাউজার এবং মোবাইল-ফার্স্ট**: অ্যাক্সেসিবিলিটির জন্য প্রতিক্রিয়াশীল ডিজাইন সহ সমস্ত প্রধান ব্রাউজারে কাজ করে।
+To get a local copy up and running, follow these simple steps.
+
+### Prerequisites
+
+*   Node.js (v18 or newer)
+*   NPM
+
+### Installation
+
+1.  Clone the repository:
+    ```sh
+    git clone <your-repository-url>
+    ```
+2.  Navigate to the project directory and install NPM packages:
+    ```sh
+    npm install
+    ```
+3.  Ensure you have a Firebase project set up. The Firebase configuration is located in `src/firebase/config.ts`. For a production setup, it's recommended to move these to environment variables.
+
+### Running the Development Server
+
+Execute the following command to start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:9002](http://localhost:9002) in your browser to see the application.
+
+---
+
+## 🔮 Future Roadmap
+
+This application provides a robust foundation for the complete **Chatmatic Pro** SaaS platform. The next logical steps are:
+
+1.  **Full Admin Dashboard**:
+    *   Create a secure admin panel to view, filter, and manage all user submissions in real-time.
+    *   Implement role-based access control (e.g., 'admin', 'user') to protect data.
+2.  **Real-time Admin Notifications**:
+    *   Use **Firebase Cloud Functions** to send automated email or push notifications to admins upon new form submissions.
+3.  **Core SaaS Product Development**:
+    *   **Visual Chat Flow Builder**: A no-code, drag-and-drop interface for customers to build their own chatbots.
+    *   **Facebook & Instagram API Integration**: Connect the generated bots to live social media accounts.
+    *   **Advanced Analytics Dashboard**: Provide customers with insights into their bot's performance, user engagement, and sales metrics.
+4.  **Subscription & Billing**:
+    *   Integrate a payment provider like Stripe to manage customer subscriptions for different pricing plans.
