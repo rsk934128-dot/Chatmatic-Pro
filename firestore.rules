@@ -7,8 +7,7 @@
  *
  * Key Security Decisions:
  * - User Isolation: Users can only read and write to their own document within the `/users/{userId}` path. Listing all users is explicitly disabled to prevent data leakage and user enumeration attacks.
- * - Secure Submissions Inbox: The `/contact_form_submissions` collection allows any authenticated user to create a document. To prevent data leaks, reading documents is highly restricted. Users can only access submissions they have authored (where their UID matches the document's `userId` field).
- * - No Public Listing: Client-side listing of contact form submissions is disabled (`allow list: if false;`). This is a critical security measure to prevent any user from being able to view all submissions. Data from this collection should be processed by a trusted backend environment (e.g., Cloud Functions).
+ * - Secure Submissions Inbox: The `/contact_form_submissions` collection allows any authenticated user to create a document. To prevent data leaks, reading documents is highly restricted. Users can only list and read submissions they have authored (where their UID matches the document's `userId` field). This is enforced by the `allow read` rule.
  *
  * Denormalization for Authorization:
  * The `ContactFormSubmission` documents contain a `userId` field. This denormalized field is essential for securely authorizing access. Instead of performing a costly or impossible cross-collection lookup, the rules can directly check this field against the authenticated user's UID to grant read, update, or delete permissions.
@@ -74,13 +73,13 @@ service cloud.firestore {
      * @description Stores contact form submissions. Only authenticated users can create a submission, and only the original author can manage it later.
      * @path /contact_form_submissions/{contactFormSubmissionId}
      * @allow (create) An authenticated user submitting the form, correctly setting the `userId` field to their own UID.
-     * @deny (list) Any user, authenticated or not, attempting to list all submissions.
-     * @deny (get) User 'xyz' attempting to read a submission created by user 'abc'.
-     * @principle Implements a secure "drop box" pattern: open for writes by authenticated users, but closed for reads to protect privacy.
+     * @allow (read) An authenticated user reading their own submissions. This enables the query on the 'My Submissions' page.
+     * @deny (read) A user attempting to read submissions belonging to another user.
+     * @principle Implements a secure "drop box" pattern: open for creates by authenticated users, but reads are restricted to the author.
      */
     match /contact_form_submissions/{contactFormSubmissionId} {
-      allow get, update, delete: if isExistingDocOwner(resource.data.userId);
-      allow list: if false;
+      allow read: if isOwner(resource.data.userId);
+      allow update, delete: if isExistingDocOwner(resource.data.userId);
       allow create: if canCreateSubmission();
     }
   }
